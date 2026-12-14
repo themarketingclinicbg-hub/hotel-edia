@@ -193,7 +193,7 @@ addEventListener('scroll',hl,{passive:true});
 })();
 document.querySelectorAll('.ic').forEach(function(c){c.addEventListener('click',function(){var o=c.classList.contains('open');document.querySelectorAll('.ic.open').forEach(function(x){x.classList.remove('open');x.setAttribute('aria-expanded','false')});if(!o){c.classList.add('open');c.setAttribute('aria-expanded','true')}})});
 var rm=document.getElementById('rm');
-function openRoom(v){document.getElementById('rfm').style.display='block';document.getElementById('rsu').style.display='none';if(v){var s=document.getElementById('rsel');for(var i=0;i<s.options.length;i++)if(s.options[i].text===v)s.selectedIndex=i}rm.classList.add('on');document.body.style.overflow='hidden'}
+function openRoom(v){window.open('https://booking.quendoo.com/semeen-hotel-edia-SWa5os4JZN/','_blank','noopener');return;document.getElementById('rfm').style.display='block';document.getElementById('rsu').style.display='none';if(v){var s=document.getElementById('rsel');for(var i=0;i<s.options.length;i++)if(s.options[i].text===v)s.selectedIndex=i}rm.classList.add('on');document.body.style.overflow='hidden'}
 function closeRoom(){rm.classList.remove('on');document.body.style.overflow=''}
 function rsend(e){e.preventDefault();document.getElementById('rfm').style.display='none';document.getElementById('rsu').style.display='block';return false}
 addEventListener('keydown',function(e){if(e.key==='Escape')closeRoom()});
