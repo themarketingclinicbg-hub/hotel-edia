@@ -132,7 +132,20 @@ footer{background:var(--green-deep);color:rgba(255,255,255,.65);padding:34px 0;f
 @media(max-width:900px){.nl a:not(.cta){display:none}.fg{grid-template-columns:1fr 1fr}.fg div:nth-child(2){border:0}.fg div{border-bottom:1px solid rgba(201,164,92,.2)}section,.room{padding:70px 0}.ac{grid-template-columns:1fr;gap:44px}.ac.rev .fr{order:0}.ig{grid-template-columns:1fr 1fr}.ic{aspect-ratio:4/5}.fl{grid-template-columns:1fr}.qn a{padding:8px 10px;font-size:10px;letter-spacing:.12em}}
 @media(max-width:600px){#rm .card{padding:34px 22px}.frm{grid-template-columns:1fr}.hero h1{font-size:clamp(30px,8.5vw,40px)}}
 </style>
-<style id="stk-css">.stk{display:none;align-items:center;gap:8px;padding:6px 14px 6px 11px;border-radius:30px;background:rgba(23,73,94,.07);border:1px solid rgba(23,73,94,.2);font:600 12px Manrope,sans-serif;color:#17495E;letter-spacing:.02em;white-space:nowrap}.stk.on{display:inline-flex}.stk i{width:9px;height:9px;border-radius:50%;background:#2E9E6B;animation:stkp 2s infinite;flex:none}.stk span{display:inline;margin:0;font-size:12px;color:inherit;line-height:1}.stk b{font-family:"Cormorant Garamond",serif;font-size:21px!important;line-height:1;display:inline!important;color:#17495E;margin:0 1px}.stk.low{background:rgba(201,164,92,.16);border-color:rgba(201,164,92,.6)}.stk.low i{background:#C9A45C}.stk.out{background:rgba(160,60,50,.08);border-color:rgba(160,60,50,.3);color:#8a3b30}.stk.out i{background:#B5483B;animation:none}.stk.out b{color:#8a3b30}@keyframes stkp{0%{box-shadow:0 0 0 0 rgba(46,158,107,.55)}70%{box-shadow:0 0 0 8px rgba(46,158,107,0)}100%{box-shadow:0 0 0 0 rgba(46,158,107,0)}}.stk.low i{animation-name:stkq}@keyframes stkq{0%{box-shadow:0 0 0 0 rgba(201,164,92,.6)}70%{box-shadow:0 0 0 8px rgba(201,164,92,0)}100%{box-shadow:0 0 0 0 rgba(201,164,92,0)}}</style>
+<style id="stk-css">.stk{display:none;align-items:center;gap:11px;padding:7px 16px 7px 12px;border-radius:999px;background:linear-gradient(135deg,#0E3545 0%,#17495E 100%);border:1px solid rgba(201,164,92,.6);box-shadow:0 8px 18px -8px rgba(9,35,46,.55),inset 0 1px 0 rgba(255,255,255,.1);color:#F8F5EE;font:700 10.5px/1 Manrope,sans-serif;letter-spacing:.13em;text-transform:uppercase;white-space:nowrap}
+.stk.on{display:inline-flex}
+.stk em{font-style:normal}
+.stk .dots{display:inline-flex;align-items:flex-end;gap:4px}
+.stk .dots u{display:block;text-decoration:none;width:7px;height:17px;border-radius:3px;background:rgba(248,245,238,.16)}
+.stk .dots u.f{background:linear-gradient(180deg,#F0DAA3,#C9A45C);box-shadow:0 0 9px rgba(224,198,137,.6)}
+.stk .t{display:inline-flex;align-items:baseline;gap:6px}
+.room .price .stk .t b,.stk .t b{font:800 19px/1 Manrope,sans-serif!important;font-variant-numeric:lining-nums;letter-spacing:0;color:#E0C689!important;display:inline!important;margin:0!important}
+.stk.low{border-color:rgba(240,170,90,.85)}
+.stk.low .dots u.f{background:linear-gradient(180deg,#F8C98A,#E8913A);box-shadow:0 0 9px rgba(240,160,70,.6)}
+.room .price .stk.low .t b,.stk.low .t b{color:#F6B769!important}
+.stk.out{background:linear-gradient(135deg,#4B2722,#7A3B31);border-color:rgba(255,255,255,.28)}
+.stk.out .t{letter-spacing:.1em}
+@media(max-width:480px){.stk{padding:6px 12px 6px 10px;gap:8px;font-size:9.5px;letter-spacing:.1em}.stk .dots u{width:5px;height:14px}.stk .t b{font-size:17px!important}}</style>
 </head>
 <body>
 <nav id="nav"><div class="container nv"><a class="brand" href="index.html"><b>EDIA</b><span>Family Hotel · Sandanski</span></a><div class="nl"><a href="index.html">Хотелът</a><a href="spa.html">Спа</a><a href="restoran.html">Ресторант</a><button type="button" class="cta" onclick="openRoom('')" style="background:none;cursor:pointer;font:inherit;font-size:12px;letter-spacing:.18em;text-transform:uppercase">Резервирай</button></div></div></nav>
@@ -244,6 +257,22 @@ document.addEventListener("submit",function(e){try{
 }catch(x){}},true);
 }catch(x){}})();
 </script>
-<script id="stk-js">(function(){var E=document.querySelectorAll("[data-stk]");if(!E.length)return;function paint(d){if(!d||!d.updated||!d.rooms||Date.now()-new Date(d.updated).getTime()>3*36e5)return;E.forEach(function(el){var r=d.rooms[el.getAttribute("data-stk")];if(!r)return;var l=r.left,m=r.max,cls="stk on";if(l<=0){cls+=" out";el.innerHTML="<i></i><span>Няма свободни</span>"}else{if(l===1&&m>1)cls+=" low";el.innerHTML="<i></i><span>"+(l===1?"Остава":"Остават")+" <b>"+l+"</b> от "+m+"</span>"}el.className=cls;el.title="Свободни стаи за тази нощ. Обновява се на всеки няколко минути."})}function load(){fetch("availability.json?t="+Math.floor(Date.now()/12e4),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(paint).catch(function(){})}load();setInterval(load,12e4)})();</script>
+<script id="stk-js">(function(){
+var MAXAGE=3*3600*1000;
+function paint(d){
+  if(!d||!d.rooms||!d.updated||Date.now()-new Date(d.updated).getTime()>MAXAGE)return;
+  document.querySelectorAll('.stk[data-stk]').forEach(function(el){
+    var r=d.rooms[el.getAttribute('data-stk')]; if(!r)return;
+    var l=Math.max(0,r.left|0), m=Math.max(1,r.max|0), dots='';
+    for(var i=0;i<m;i++)dots+='<u'+(i<l?' class="f"':'')+'></u>';
+    var txt=l===0?'Няма свободни':(l===1?'Остава':'Остават')+' <b>'+l+'</b> от '+m;
+    el.className='stk on'+(l===0?' out':(l===1&&m>1?' low':''));
+    el.innerHTML='<em class="dots">'+dots+'</em><em class="t">'+txt+'</em>';
+    el.title='Свободни стаи за тази вечер';
+  });
+}
+function load(){fetch('availability.json?t='+Math.floor(Date.now()/120000),{cache:'no-store'}).then(function(r){return r.json()}).then(paint).catch(function(){});}
+load();setInterval(load,120000);
+})();</script>
 </body>
 </html>
