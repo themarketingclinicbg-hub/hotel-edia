@@ -1,5 +1,5 @@
 // Reads live room availability from the Quendoo booking page and writes availability.json
-import { chromium } from 'playwright';
+import { chromium } from 'playwright-core';
 import fs from 'fs';
 
 const BASE = 'https://booking.quendoo.com/semeen-hotel-edia-SWa5os4JZN/search/';
@@ -33,7 +33,7 @@ async function readDay(page, from, to) {
   });
 }
 
-const browser = await chromium.launch();
+const browser = await chromium.launch({ channel: 'chrome' });
 const page = await browser.newPage({ locale: 'bg-BG' });
 let result = null;
 try {
