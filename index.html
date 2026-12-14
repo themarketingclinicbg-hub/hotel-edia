@@ -467,6 +467,7 @@ footer .giant{font-size:clamp(40px,8vw,110px)}
 @media(max-width:1100px){.room-grid{grid-template-columns:1fr 1fr!important}}
 @media(max-width:600px){.room-grid{grid-template-columns:1fr!important;gap:26px}.room .ph{aspect-ratio:4/3}}
 </style>
+<style id="stk-css">.stk{display:none;align-items:center;gap:8px;padding:6px 14px 6px 11px;border-radius:30px;background:rgba(23,73,94,.07);border:1px solid rgba(23,73,94,.2);font:600 12px Manrope,sans-serif;color:#17495E;letter-spacing:.02em;white-space:nowrap}.stk.on{display:inline-flex}.stk i{width:9px;height:9px;border-radius:50%;background:#2E9E6B;animation:stkp 2s infinite;flex:none}.room .price .stk span,.stk span{display:inline;margin:0;font-size:12px;color:inherit;line-height:1}.room .price .stk b,.stk b{font-family:"Cormorant Garamond",serif;font-size:21px!important;line-height:1;display:inline!important;color:#17495E;margin:0 1px}.stk.low{background:rgba(201,164,92,.16);border-color:rgba(201,164,92,.6)}.stk.low i{background:#C9A45C}.stk.out{background:rgba(160,60,50,.08);border-color:rgba(160,60,50,.3);color:#8a3b30}.stk.out i{background:#B5483B;animation:none}.stk.out b{color:#8a3b30}@keyframes stkp{0%{box-shadow:0 0 0 0 rgba(46,158,107,.55)}70%{box-shadow:0 0 0 8px rgba(46,158,107,0)}100%{box-shadow:0 0 0 0 rgba(46,158,107,0)}}.stk.low i{animation-name:stkq}@keyframes stkq{0%{box-shadow:0 0 0 0 rgba(201,164,92,.6)}70%{box-shadow:0 0 0 8px rgba(201,164,92,0)}100%{box-shadow:0 0 0 0 rgba(201,164,92,0)}}.room .price{display:flex;align-items:center;gap:14px;flex-wrap:wrap}@media(max-width:760px){.room .price{justify-content:space-between}}</style>
 </head>
 <body>
 
@@ -546,7 +547,7 @@ footer .giant{font-size:clamp(40px,8vw,110px)}
           <h3>Двойна стая с балкон</h3>
           <p class="rd">Светла стая с голямо легло и балкон към градината или басейна.</p>
           <div class="amen"><span>Голямо легло</span><span>Климатик</span><span>Балкон</span></div>
-          <div class="foot"><div class="price"><b>2 госта</b></div><a class="more" href="#" onclick="openModal();return false">Резервирай <i>→</i></a></div>
+          <div class="foot"><div class="price"><b>2 госта</b><div class="stk" data-stk="double"></div></div><a class="more" href="#" onclick="openModal();return false">Резервирай <i>→</i></a></div>
         </div>
       </article>
       <article class="room rv">
@@ -555,7 +556,7 @@ footer .giant{font-size:clamp(40px,8vw,110px)}
           <h3>Стая с две легла и балкон</h3>
           <p class="rd">Две отделни легла и балкон. Идеална за приятели или колеги.</p>
           <div class="amen"><span>2 легла</span><span>Климатик</span><span>Балкон</span></div>
-          <div class="foot"><div class="price"><b>2 госта</b></div><a class="more" href="#" onclick="openModal();return false">Резервирай <i>→</i></a></div>
+          <div class="foot"><div class="price"><b>2 госта</b><div class="stk" data-stk="twin"></div></div><a class="more" href="#" onclick="openModal();return false">Резервирай <i>→</i></a></div>
         </div>
       </article>
       <article class="room rv">
@@ -564,7 +565,7 @@ footer .giant{font-size:clamp(40px,8vw,110px)}
           <h3>Джуниър суит с балкон</h3>
           <p class="rd">Широко легло, кът за сядане и изискана баня. За романтичен уикенд.</p>
           <div class="amen"><span>Голямо легло</span><span>Кът за сядане</span><span>Балкон</span></div>
-          <div class="foot"><div class="price"><b>до 3 госта</b></div><a class="more" href="#" onclick="openModal();return false">Резервирай <i>→</i></a></div>
+          <div class="foot"><div class="price"><b>до 3 госта</b><div class="stk" data-stk="junior"></div></div><a class="more" href="#" onclick="openModal();return false">Резервирай <i>→</i></a></div>
         </div>
       </article>
     </div>
@@ -1157,5 +1158,6 @@ document.addEventListener("submit",function(e){try{
 }catch(x){}},true);
 }catch(x){}})();
 </script>
+<script id="stk-js">(function(){var E=document.querySelectorAll("[data-stk]");if(!E.length)return;function paint(d){if(!d||!d.updated||!d.rooms||Date.now()-new Date(d.updated).getTime()>3*36e5)return;E.forEach(function(el){var r=d.rooms[el.getAttribute("data-stk")];if(!r)return;var l=r.left,m=r.max,cls="stk on";if(l<=0){cls+=" out";el.innerHTML="<i></i><span>Няма свободни</span>"}else{if(l===1&&m>1)cls+=" low";el.innerHTML="<i></i><span>"+(l===1?"Остава":"Остават")+" <b>"+l+"</b> от "+m+"</span>"}el.className=cls;el.title="Свободни стаи за тази нощ. Обновява се на всеки няколко минути."})}function load(){fetch("availability.json?t="+Math.floor(Date.now()/12e4),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(paint).catch(function(){})}load();setInterval(load,12e4)})();</script>
 </body>
 </html>
