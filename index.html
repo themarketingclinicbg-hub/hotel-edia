@@ -467,20 +467,18 @@ footer .giant{font-size:clamp(40px,8vw,110px)}
 @media(max-width:1100px){.room-grid{grid-template-columns:1fr 1fr!important}}
 @media(max-width:600px){.room-grid{grid-template-columns:1fr!important;gap:26px}.room .ph{aspect-ratio:4/3}}
 </style>
-<style id="stk-css">.stk{display:none;align-items:center;gap:11px;padding:7px 16px 7px 12px;border-radius:999px;background:linear-gradient(135deg,#0E3545 0%,#17495E 100%);border:1px solid rgba(201,164,92,.6);box-shadow:0 8px 18px -8px rgba(9,35,46,.55),inset 0 1px 0 rgba(255,255,255,.1);color:#F8F5EE;font:700 10.5px/1 Manrope,sans-serif;letter-spacing:.13em;text-transform:uppercase;white-space:nowrap}
+<style id="stk-css">.stk{display:none;flex-direction:column;align-items:flex-start;gap:9px;color:#1C2B28;font:500 13px/1.2 Manrope,sans-serif;letter-spacing:.02em;white-space:nowrap}
 .stk.on{display:inline-flex}
 .stk em{font-style:normal}
-.stk .dots{display:inline-flex;align-items:flex-end;gap:4px}
-.stk .dots u{display:block;text-decoration:none;width:7px;height:17px;border-radius:3px;background:rgba(248,245,238,.16)}
-.stk .dots u.f{background:linear-gradient(180deg,#F0DAA3,#C9A45C);box-shadow:0 0 9px rgba(224,198,137,.6)}
-.stk .t{display:inline-flex;align-items:baseline;gap:6px}
-.room .price .stk .t b,.stk .t b{font:800 19px/1 Manrope,sans-serif!important;font-variant-numeric:lining-nums;letter-spacing:0;color:#E0C689!important;display:inline!important;margin:0!important}
-.stk.low{border-color:rgba(240,170,90,.85)}
-.stk.low .dots u.f{background:linear-gradient(180deg,#F8C98A,#E8913A);box-shadow:0 0 9px rgba(240,160,70,.6)}
-.room .price .stk.low .t b,.stk.low .t b{color:#F6B769!important}
-.stk.out{background:linear-gradient(135deg,#4B2722,#7A3B31);border-color:rgba(255,255,255,.28)}
-.stk.out .t{letter-spacing:.1em}
-@media(max-width:480px){.stk{padding:6px 12px 6px 10px;gap:8px;font-size:9.5px;letter-spacing:.1em}.stk .dots u{width:5px;height:14px}.stk .t b{font-size:17px!important}}.room .price{display:flex;align-items:center;gap:14px;flex-wrap:wrap}@media(max-width:760px){.room .price{justify-content:space-between}}</style>
+.stk .t{display:inline-flex;align-items:baseline;gap:5px}
+.room .price .stk .t b,.stk .t b{font:800 18px/1 Manrope,sans-serif!important;font-variant-numeric:lining-nums;letter-spacing:0;color:#7A5C22!important;display:inline!important;margin:0!important}
+.stk .seg{display:flex;gap:6px}
+.stk .seg u{display:block;text-decoration:none;width:38px;height:3px;border-radius:2px;background:rgba(28,43,40,.16)}
+.stk .seg u.f{background:#C9A45C}
+.stk.low .t b{color:#B5562B!important}
+.stk.low .seg u.f{background:#B5562B}
+.stk.out .t{color:#7A3B31;font-weight:600}
+@media(max-width:480px){.stk{font-size:12.5px}.stk .seg u{width:30px;gap:5px}}.room .price{display:flex;align-items:center;gap:14px;flex-wrap:wrap}@media(max-width:760px){.room .price{justify-content:space-between}}</style>
 <style id="spa-noir-or">
 /* SPA — Noir & Or */
 .spa{background:radial-gradient(ellipse at 75% 40%,#14354a 0%,#0B1D2A 60%,#08141d 100%)}
@@ -1208,7 +1206,7 @@ function paint(d){
     for(var i=0;i<m;i++)dots+='<u'+(i<l?' class="f"':'')+'></u>';
     var txt=l===0?'Няма свободни':(l===1?'Остава':'Остават')+' <b>'+l+'</b> от '+m;
     el.className='stk on'+(l===0?' out':(l===1&&m>1?' low':''));
-    el.innerHTML='<em class="dots">'+dots+'</em><em class="t">'+txt+'</em>';
+    el.innerHTML='<em class="t">'+txt+'</em><em class="seg">'+dots+'</em>';
     el.title='Свободни стаи за тази вечер';
   });
 }
