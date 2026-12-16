@@ -481,6 +481,33 @@ footer .giant{font-size:clamp(40px,8vw,110px)}
 .stk.out{background:linear-gradient(135deg,#4B2722,#7A3B31);border-color:rgba(255,255,255,.28)}
 .stk.out .t{letter-spacing:.1em}
 @media(max-width:480px){.stk{padding:6px 12px 6px 10px;gap:8px;font-size:9.5px;letter-spacing:.1em}.stk .dots u{width:5px;height:14px}.stk .t b{font-size:17px!important}}.room .price{display:flex;align-items:center;gap:14px;flex-wrap:wrap}@media(max-width:760px){.room .price{justify-content:space-between}}</style>
+<style id="spa-noir-or">
+/* SPA — Noir & Or */
+.spa{background:radial-gradient(ellipse at 75% 40%,#14354a 0%,#0B1D2A 60%,#08141d 100%)}
+.spa::before,.spa::after{display:none}
+.spa .imgwrap{position:relative;width:min(500px,100%);justify-self:center}
+.spa .imgwrap img{aspect-ratio:500/660;object-fit:cover;width:100%;border-radius:999px 999px 0 0;box-shadow:none}
+.spa .imgwrap::after{inset:0;border:1px solid rgba(214,181,110,.6);border-radius:999px 999px 0 0;transform:translate(30px,30px)}
+.spa-feats{grid-template-columns:1fr 1fr;gap:34px 30px;margin-top:30px}
+.sf{gap:18px}
+.sf .ic{width:56px;height:56px;border-color:rgba(214,181,110,.55);color:#D6B56E}
+.spa h2{margin-bottom:20px}
+.sf b{font-size:25px;font-weight:600;line-height:1.1;margin-bottom:6px;color:#F4EEDF}
+.sf p{font-size:15px;line-height:1.55;color:#B9C6CF}
+.spa .lead{color:#C9D4DB}
+@media(min-width:1025px){
+.spa .grid{grid-template-columns:1.05fr .95fr;gap:96px}
+.spa .imgwrap{order:2}
+}
+@media(max-width:1024px){
+.spa .imgwrap{width:min(420px,86%);justify-self:center;margin:0 auto}
+.spa .imgwrap::after{transform:translate(16px,16px)}
+}
+@media(max-width:600px){
+.spa-feats{grid-template-columns:1fr;gap:24px}
+.sf b{font-size:24px}
+}
+</style>
 </head>
 <body>
 
@@ -587,16 +614,16 @@ footer .giant{font-size:clamp(40px,8vw,110px)}
 
 <section class="spa" id="spa">
   <div class="container grid">
-    <div class="imgwrap rv"><img class="irv" src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/755713664.jpg?k=9e40e32bfe9e7e2a7195a15798b13b924d05f0255fa099095f97aac12973c337" alt="Минерален басейн на хотел EDIA"></div>
+    <div class="imgwrap rv"><img class="irv" src="https://cf.bstatic.com/xdata/images/hotel/max1920x1080/755713664.jpg?k=9e40e32bfe9e7e2a7195a15798b13b924d05f0255fa099095f97aac12973c337" alt="Минерален басейн на хотел EDIA"></div>
     <div>
       <div class="sec-kicker rv">Спа &amp; Релакс</div>
       <h2 class="rv d1">Потопете се в <em>топлата минерална вода</em></h2>
       <p class="lead rv d2">Сауна, парна баня и масажи. А навън ви чака топъл минерален басейн, отворен цяла година.</p>
       <div class="spa-feats">
-        <div class="sf rv d1"><div class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M7 3.5c1.2 1 1.2 2 0 3M12 3.5c1.2 1 1.2 2 0 3M17 3.5c1.2 1 1.2 2 0 3"/><path d="M3 11h18v3a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5v-3z"/><path d="M6 11V9.5a2 2 0 0 1 4 0V11"/></svg></div><div><b>Минерален басейн</b><p>Топла минерална вода, цяла година.</p></div></div>
-        <div class="sf rv d2"><div class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 12h18M5 12v6M19 12v6M3 20h18"/><path d="M8 4.5c1.4 1.2 1.4 2.3 0 3.5M12 4.5c1.4 1.2 1.4 2.3 0 3.5M16 4.5c1.4 1.2 1.4 2.3 0 3.5"/><path d="M7 16h10"/></svg></div><div><b>Сауна</b><p>Дълбока почивка за тялото.</p></div></div>
-        <div class="sf rv d2"><div class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6.5 15a4 4 0 1 1 .5-7.9 5.5 5.5 0 0 1 10.6 1.4A3.5 3.5 0 0 1 17 15z"/><path d="M8 19c.8.8 2 .8 2.8 0s2-.8 2.8 0 2 .8 2.8 0"/></svg></div><div><b>Парна баня</b><p>Мека пара, която сваля напрежението.</p></div></div>
-        <div class="sf rv d3"><div class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4c1.8 2.2 1.8 5-0 7-1.8-2-1.8-4.8 0-7z"/><path d="M5 9c2.6.3 4.6 2 5.4 4.4C7.8 13.7 5.6 12 5 9z"/><path d="M19 9c-2.6.3-4.6 2-5.4 4.4 2.6.3 4.8-1.4 5.4-4.4z"/><path d="M4 17c2.5 2.7 6 4 8 4s5.5-1.3 8-4"/></svg></div><div><b>Масажи</b><p>Професионални масажи, подбрани за вас.</p></div></div>
+        <div class="sf rv d1"><div class="ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 15V5a2 2 0 0 1 2-2M16 15V5a2 2 0 0 0-2-2M8 8h8M8 12h8"/><path d="M3 19c2-1.6 4-1.6 6 0s4 1.6 6 0 4-1.6 6 0"/></svg></div><div><b>Минерален басейн</b><p>Топла минерална вода, цяла година.</p></div></div>
+        <div class="sf rv d2"><div class="ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z"/><path d="M12 9v7"/></svg></div><div><b>Сауна</b><p>Дълбока почивка за тялото.</p></div></div>
+        <div class="sf rv d2"><div class="ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3c-1 1.5 1 2.5 0 4M12 3c-1 1.5 1 2.5 0 4M16 3c-1 1.5 1 2.5 0 4"/><path d="M3 12h18a9 9 0 0 1-18 0z"/></svg></div><div><b>Парна баня</b><p>Мека пара, която сваля напрежението.</p></div></div>
+        <div class="sf rv d3"><div class="ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="18" rx="7" ry="3"/><ellipse cx="12" cy="12.5" rx="5" ry="2.5"/><ellipse cx="12" cy="8" rx="3" ry="2"/></svg></div><div><b>Масажи</b><p>Професионални масажи, подбрани за вас.</p></div></div>
       </div>
       <div style="margin-top:44px" class="rv d3"><a class="btn btn-gold" href="spa.html">Открийте спа центъра</a></div>
     </div>
