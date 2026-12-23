@@ -467,6 +467,28 @@ footer .giant{font-size:clamp(40px,8vw,110px)}
 @media(max-width:1100px){.room-grid{grid-template-columns:1fr 1fr!important}}
 @media(max-width:600px){.room-grid{grid-template-columns:1fr!important;gap:26px}.room .ph{aspect-ratio:4/3}}
 </style>
+<style id="dp-css">.dp{display:flex;align-items:stretch;border:1px solid #E0C689;height:46px;margin:2px 0 4px;font-family:Manrope,sans-serif}
+.dp>span{display:flex;align-items:center}
+.dp .b{flex:1;gap:6px;padding:0 9px;background:#fff;white-space:nowrap;min-width:0}
+.dp i{font-style:normal;font-size:8px;letter-spacing:.1em;font-weight:700;color:#5E6B73}
+.dp s{font-family:"Cormorant Garamond",serif;font-size:18px;color:#6B7780;white-space:nowrap}
+.dp .ar{color:#C9A45C;font-size:16px;padding:0 4px;background:#fff}
+.dp .d{flex:1.1;background:#0E2A38;gap:6px;padding:0 9px;white-space:nowrap;min-width:0}
+.dp .d i{color:#E0C689}
+.dp .d b{font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:500;color:#F8F5EE;white-space:nowrap}
+.dp .pc{width:52px;white-space:nowrap;justify-content:center;background:linear-gradient(135deg,#F0D9A0,#C9A45C 55%,#B38A3E);font-family:"Cormorant Garamond",serif;font-size:17px;font-weight:700;color:#09232E}
+@media(max-width:420px){.dp .b i,.dp .d i{display:none}.dp .b,.dp .d{padding:0 10px}.dp .pc{width:50px}}</style>
+<style id="hoff-css">.hoff{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:clamp(18px,3.2vh,30px);text-decoration:none;opacity:0;animation:up 1.2s 1.95s var(--ease) forwards}
+.hoff .l,.hoff .r{display:block;width:min(130px,11vw);height:1px;background:linear-gradient(90deg,transparent,#E6CC8F)}
+.hoff .r{background:linear-gradient(270deg,transparent,#E6CC8F)}
+.hoff .d{display:block;width:6px;height:6px;background:#E6CC8F;transform:rotate(45deg);flex:none}
+.hoff .t{display:block;text-align:center}
+.hoff b{display:block;font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(20px,2vw,28px);line-height:1.1;color:#fff}
+.hoff b em{font-style:italic;color:#F0D9A0}
+.hoff small{display:block;margin-top:7px;font:700 10px var(--sans);letter-spacing:.3em;text-transform:uppercase;color:#E6CC8F}
+.hoff:hover b em{color:#fff}
+@media(max-width:760px){.hoff .l,.hoff .r{display:none}.hoff{gap:10px}.hoff b{font-size:20px}.hoff small{font-size:9px;letter-spacing:.22em}}
+@media(prefers-reduced-motion:reduce){.hoff{opacity:1;animation:none}}</style>
 <style id="stk-css">.stk{display:none;flex-direction:column;align-items:flex-start;gap:9px;color:#1C2B28;font:500 13px/1.2 Manrope,sans-serif;letter-spacing:.02em;white-space:nowrap}
 .stk.on{display:inline-flex}
 .stk em{font-style:normal}
@@ -585,13 +607,8 @@ footer .giant{font-size:clamp(40px,8vw,110px)}
       <button class="btn btn-gold" onclick="openModal()">Резервирайте престой</button>
       <a href="#about" class="btn btn-ghost">Открийте повече</a>
     </div>
+      <a class="hoff" href="#" onclick="openModal();return false" aria-label="Директна резервация: до 30% по-ниска цена от Booking.com"><i class="l"></i><i class="d"></i><span class="t"><b>Резервирайте директно, <em>спестете до 30%</em></b><small>По-ниска цена от Booking.com</small></span><i class="d"></i><i class="r"></i></a>
   </div>
-  <a class="hbar" href="https://booking.quendoo.com/semeen-hotel-edia-SWa5os4JZN/" target="_blank" rel="noopener" aria-label="Проверете наличност в Quendoo">
-    <div class="c"><small>Пристигане</small><span>Изберете дата</span></div>
-    <div class="c"><small>Заминаване</small><span>Изберете дата</span></div>
-    <div class="c"><small>Гости</small><span>Изберете</span></div>
-    <div class="go">Провери наличност</div>
-  </a>
 </header>
 
 <section class="about" id="about">
@@ -631,6 +648,7 @@ footer .giant{font-size:clamp(40px,8vw,110px)}
           <h3>Двойна стая с балкон</h3>
           <p class="rd">Светла стая с голямо легло и балкон към градината или басейна.</p>
           <div class="amen"><span>Голямо легло</span><span>Климатик</span><span>Балкон</span></div>
+          <div class="dp" aria-label="Директна цена 100 евро вместо 150 евро в Booking.com"><span class="b"><i>BOOKING</i><s>150 €</s></span><span class="ar" aria-hidden="true">➜</span><span class="d"><i>ДИРЕКТНО</i><b>100 €</b></span><span class="pc">−33%</span></div>
           <div class="foot"><div class="price"><b>2 госта</b><div class="stk" data-stk="double"></div></div><a class="more" href="#" onclick="openModal();return false">Резервирай <i>→</i></a></div>
         </div>
       </article>
@@ -640,6 +658,7 @@ footer .giant{font-size:clamp(40px,8vw,110px)}
           <h3>Стая с две легла и балкон</h3>
           <p class="rd">Две отделни легла и балкон. Идеална за приятели или колеги.</p>
           <div class="amen"><span>2 легла</span><span>Климатик</span><span>Балкон</span></div>
+          <div class="dp" aria-label="Директна цена 100 евро вместо 150 евро в Booking.com"><span class="b"><i>BOOKING</i><s>150 €</s></span><span class="ar" aria-hidden="true">➜</span><span class="d"><i>ДИРЕКТНО</i><b>100 €</b></span><span class="pc">−33%</span></div>
           <div class="foot"><div class="price"><b>2 госта</b><div class="stk" data-stk="twin"></div></div><a class="more" href="#" onclick="openModal();return false">Резервирай <i>→</i></a></div>
         </div>
       </article>
@@ -649,6 +668,7 @@ footer .giant{font-size:clamp(40px,8vw,110px)}
           <h3>Джуниър суит с балкон</h3>
           <p class="rd">Широко легло, кът за сядане и изискана баня. За романтичен уикенд.</p>
           <div class="amen"><span>Голямо легло</span><span>Кът за сядане</span><span>Балкон</span></div>
+          <div class="dp" aria-label="Директна цена 130 евро вместо 180 евро в Booking.com"><span class="b"><i>BOOKING</i><s>180 €</s></span><span class="ar" aria-hidden="true">➜</span><span class="d"><i>ДИРЕКТНО</i><b>130 €</b></span><span class="pc">−28%</span></div>
           <div class="foot"><div class="price"><b>до 3 госта</b><div class="stk" data-stk="junior"></div></div><a class="more" href="#" onclick="openModal();return false">Резервирай <i>→</i></a></div>
         </div>
       </article>
