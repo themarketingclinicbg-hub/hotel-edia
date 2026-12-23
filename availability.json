@@ -1,17 +1,17 @@
 {
-  "updated": "2026-12-23T14:28:03.205Z",
+  "updated": "2026-12-23T20:06:55.052Z",
   "night": "2026-12-23",
   "rooms": {
     "double": {
-      "left": 4,
+      "left": 0,
       "max": 4
     },
     "junior": {
-      "left": 1,
+      "left": 0,
       "max": 1
     },
     "twin": {
-      "left": 1,
+      "left": 0,
       "max": 1
     }
   }
