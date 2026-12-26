@@ -278,7 +278,7 @@ function paint(d){
     var r=d.rooms[el.getAttribute('data-stk')]; if(!r)return;
     var l=Math.max(0,r.left|0), m=Math.max(1,r.max|0), dots='';
     for(var i=0;i<m;i++)dots+='<u'+(i<l?' class="f"':'')+'></u>';
-    var txt=l===0?'Няма свободни':(l===1?'Остава':'Остават')+' <b>'+l+'</b> от '+m;
+    var txt=l===0?'Няма свободни за днес':'Днес '+(l===1?'остава':'остават')+' <b>'+l+'</b> от '+m;
     el.className='stk on'+(l===0?' out':(l===1&&m>1?' low':''));
     el.innerHTML='<em class="t">'+txt+'</em><em class="seg">'+dots+'</em>';
     el.title='Свободни стаи за тази вечер';
